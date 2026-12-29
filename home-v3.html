@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#15131a">
+    <meta name="description" content="Portfólio de projetos de comunicação e design.">
+    <title>Portfólio Leo Giongo</title>
+    <link rel="preload" as="font" href="./assets/fonts/big-shoulders-display-latin-900.woff2" type="font/woff2" crossorigin="">
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./telas.css">
+    <link rel="stylesheet" href="./home-v3.css">
+    <script>
+      document.documentElement.classList.add('is-loading');
+      setTimeout(() => document.documentElement.classList.remove('is-loading'), 6000);
+    </script>
+    <script src="./home-v3.js" defer=""></script>
+  </head>
+  <body>
+    <main class="portfolio" aria-label="Projetos" aria-roledescription="carrossel">
+      <header class="topbar">
+        <a class="wordmark" href="#suco-de-uva" title="Voltar ao primeiro projeto">
+          <img class="brand-symbol" src="./assets/lg-simbolo.svg" width="40" height="45" alt="" draggable="false">
+          <span class="wordmark-name">Léo&#10;Giongo</span>
+        </a>
+        <nav class="home-nav" aria-label="Navegação principal">
+          <button class="works-toggle" type="button" aria-expanded="false" aria-controls="works-list">Trabalhos</button>
+          <ol id="works-list" class="works-list" hidden></ol>
+          <a class="contact" href="./contato.html">Contato</a>
+        </nav>
+      </header>
+
+      <div class="stage">
+        <div id="suco-de-uva" class="project is-current" data-title="Suco de Uva Brasileiro" data-client="Consevitis-RS" aria-hidden="true">
+          <div class="reveal">
+            <img src="./assets/suco-de-uva/inicio.jpg" data-preview="./assets/capas/suco-de-uva.webp" alt="" fetchpriority="high" draggable="false">
+            <video src="./CASES HOME/Suco-de-Uva-Brasileiro-6s-v3-web.mp4" muted="" loop="" playsinline="" preload="auto" tabindex="-1"></video>
+          </div>
+        </div>
+        <div id="vinhas-vivas" class="project vines" data-title="Vinhas Vivas" data-client="Vinícola Garibaldi" aria-hidden="true">
+          <div class="reveal">
+            <img src="./assets/vinhas-vivas/inicio-v6.webp" data-preview="./assets/capas/vinhas-vivas-v6.webp" alt="" draggable="false">
+            <video src="./assets/vinhas-vivas/home-6s-v6.mp4" muted loop playsinline preload="auto" tabindex="-1"></video>
+          </div>
+        </div>
+        <div id="vai-de-vinho" class="project wine" data-title="Vai de Vinho Brasileiro" data-client="Consevitis-RS" aria-hidden="true">
+          <div class="reveal">
+            <img src="./assets/vai-de-vinho.jpg" data-preview="./assets/capas/vai-de-vinho.webp" alt="" draggable="false">
+            <video src="./assets/vai-de-vinho/home-10s.mp4" muted loop playsinline preload="auto" tabindex="-1"></video>
+          </div>
+        </div>
+        <div id="leve-no-sabor" class="project leve" data-title="Leve no Sabor, Leve na Consciência" data-client="Vinícola Garibaldi" aria-hidden="true">
+          <div class="reveal">
+            <img src="./assets/leve-no-sabor/12.webp" data-preview="./assets/capas/leve-no-sabor.webp" alt="" draggable="false">
+            <video src="./assets/leve-no-sabor/home-10s.mp4" muted loop playsinline preload="auto" tabindex="-1"></video>
+          </div>
+        </div>
+        <div id="massey-ferguson-175-anos" class="project massey" data-title="175 Anos Massey Ferguson" data-client="Massey Ferguson" aria-hidden="true">
+          <div class="reveal">
+            <img src="./assets/massey-ferguson-175-anos/inicio-v10.webp" data-preview="./assets/capas/massey-ferguson-175-anos-v10.webp" alt="" draggable="false">
+            <video src="./assets/massey-ferguson-175-anos/home-6s-v10.mp4" muted loop playsinline preload="auto" tabindex="-1"></video>
+          </div>
+        </div>
+
+        <div id="marca-serra" class="project serra" data-title="Serra Gaúcha" data-client="Identidade visual" aria-hidden="true">
+          <div class="reveal">
+            <img src="./assets/marca-serra/inicio-v1.webp" data-preview="./assets/capas/marca-serra-v1.webp" alt="" draggable="false">
+            <video src="./assets/marca-serra/home-6s-v1.mp4" muted loop playsinline preload="auto" tabindex="-1"></video>
+          </div>
+        </div>
+
+        <div class="caption">
+          <h1 aria-live="polite" aria-atomic="true">
+            <a class="case-link" href="./suco-de-uva.html?home=3" draggable="false">
+              <span class="active-title" id="project-label">Suco de Uva Brasileiro — Consevitis-RS</span>
+              <span class="display-title" aria-hidden="true">Suco de Uva Brasileiro</span>
+            </a>
+            <span class="client-name" aria-hidden="true">Consevitis-RS</span>
+          </h1>
+          <nav class="case-controls" aria-label="Navegar pelos projetos">
+            <a href="#marca-serra" data-direction="-1" aria-label="Projeto anterior">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 9-9 9 9"/></svg>
+            </a>
+            <a href="#vinhas-vivas" data-direction="1" aria-label="Próximo projeto">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9 9 9-9"/></svg>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

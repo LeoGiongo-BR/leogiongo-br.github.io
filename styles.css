@@ -1,0 +1,326 @@
+@font-face {
+  font-family: "Gilroy";
+  src: local("Gilroy Light"), local("Gilroy-Light");
+  font-weight: 300;
+}
+@font-face {
+  font-family: "Gilroy";
+  src: local("Gilroy Regular"), local("Gilroy-Regular");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Gilroy";
+  src: local("Gilroy SemiBold"), local("Gilroy-SemiBold");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Gilroy";
+  src: local("Gilroy Bold"), local("Gilroy-Bold");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Gilroy";
+  src: local("Gilroy ExtraBold"), local("Gilroy-ExtraBold");
+  font-weight: 800;
+}
+@font-face {
+  font-family: Xmind;
+  src: url("./assets/fonts/Xmind-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: "Gilroy", "Outfit", "Helvetica Neue", Arial, sans-serif;
+  color: white;
+  background: #15131a;
+  --gutter: clamp(22px, 3.6vw, 78px);
+  --edge: clamp(18px, 4.5vh, 60px);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+body, h1 { margin: 0; }
+button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:focus-visible, .titles a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+svg { display: block; width: 20px; height: 20px; }
+
+.portfolio {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  touch-action: pinch-zoom;
+}
+.project {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  overflow: hidden;
+  overflow: clip;
+}
+.project.is-current { visibility: visible; }
+.cover-link {
+  position: absolute;
+  inset: 0;
+}
+.reveal, .cover, .project img, .reveal::after {
+  position: absolute;
+  inset: 0;
+}
+.cover {
+  overflow: hidden;
+  pointer-events: none;
+}
+.cover iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100vw, 177.78vh);
+  height: max(100vh, 56.25vw);
+  width: max(100vw, 177.78dvh);
+  height: max(100dvh, 56.25vw);
+  border: 0;
+  opacity: 0;
+  transition: opacity .32s ease;
+}
+.cover.is-playing iframe { opacity: 1; }
+/* Em telas largas, mantém as assinaturas dos filmes fora do botão Sobre mim. */
+@media (min-aspect-ratio: 4/3) {
+  .cover iframe {
+    transform-origin: 5% 50%;
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+}
+.project img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.reveal::after {
+  content: "";
+  background: linear-gradient(to bottom,
+    rgb(0 0 0 / 38%), transparent 27%, transparent 72%, rgb(0 0 0 / 45%)),
+    rgb(13 8 22 / var(--shade, 24%));
+}
+.vines { --shade: 42%; }
+.wine { --shade: 38%; }
+.leve { --shade: 43%; }
+.massey { --shade: 32%; }
+.serra { --shade: 39%; }
+
+.active-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.stage::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 65% 48% at 0% 62%, #100b205e, transparent);
+}
+.titles {
+  --active-index: 0;
+  --other-rows: 5;
+  --base-size: max(16px, min(1.98vw, 3.9vh));
+  --title-size: min(7vw, calc(var(--base-size) * 1.8));
+  --small-size: max(15px, .9vw);
+  --client-size: max(11px, calc(var(--base-size) * .56));
+  --title-gap: calc(var(--title-size) * .38);
+  --row-height: clamp(42px, 3vw, 62px);
+  --expanded-height: calc(1.28 * var(--title-size) + 1.1 * var(--client-size) + 2 * var(--title-gap));
+  --rule-width: min(22.8vw, var(--title-size) * 3.24);
+  position: fixed;
+  z-index: 1;
+  top: clamp(
+    calc(var(--edge) + 48px),
+    calc(50.95% - .55em - var(--title-gap) - var(--active-index) * var(--row-height)),
+    calc(100% - var(--expanded-height) - var(--other-rows) * var(--row-height) - var(--edge))
+  );
+  left: clamp(10vw, 20vw - 48px, 16vw);
+  right: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: var(--title-size);
+  font-weight: 300;
+  pointer-events: none;
+}
+.titles a {
+  --emphasis: 0;
+  --rest: calc(1 - var(--emphasis));
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: calc(.18 * var(--title-size) * var(--emphasis));
+  pointer-events: auto;
+  max-width: 100%;
+  height: calc(var(--row-height) * var(--rest) + var(--expanded-height) * var(--emphasis));
+  font-size: calc(var(--small-size) * var(--rest) + var(--title-size) * var(--emphasis));
+  line-height: 1.1;
+  text-align: left;
+}
+.titles a:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--rule-width);
+  height: 1px;
+  background: rgb(255 255 255 / 32%);
+  pointer-events: none;
+}
+.titles a[aria-current] { --emphasis: 1; }
+.titles a[href="./massey-ferguson-175-anos.html"] {
+  --fit: 5.4vw;
+  font-size: calc(var(--small-size) * var(--rest) + min(var(--fit), var(--title-size)) * var(--emphasis));
+}
+@media (min-aspect-ratio: 4/3) {
+  .titles a[href="./massey-ferguson-175-anos.html"] { --fit: 2.8vw; }
+}
+.titles .name {
+  font-weight: 700;
+  letter-spacing: normal;
+  font-kerning: normal;
+  white-space: nowrap;
+  opacity: calc(.6 + .4 * var(--emphasis));
+}
+.name [data-word] {
+  display: inline-block;
+  position: relative;
+  color: rgb(255 255 255 / var(--emphasis));
+}
+.name [data-word]::after {
+  content: attr(data-word);
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  font-weight: 300;
+  color: rgb(255 255 255 / var(--rest));
+}
+.client {
+  text-transform: uppercase;
+  height: calc(1.1em * var(--emphasis));
+  opacity: clamp(0, 2 * var(--emphasis) - 1, 1);
+  transform: translateY(calc(-.35em * var(--rest)));
+  font-size: var(--client-size);
+  letter-spacing: .2em;
+  font-weight: 300;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.topbar {
+  position: fixed;
+  z-index: 2;
+  left: var(--gutter);
+  right: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.topbar { top: max(var(--edge), env(safe-area-inset-top)); }
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  font: 700 clamp(14px, 1.05vw, 26px)/.853 Xmind, Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: inherit;
+  text-decoration: none;
+  pointer-events: auto;
+}
+.brand-symbol {
+  display: block;
+  width: 2.016em;
+  height: 2.268em;
+  margin-right: .338em;
+  object-fit: contain;
+}
+.portfolio .brand-symbol { filter: brightness(0) invert(1); }
+.wordmark-name { white-space: pre; }
+@media (max-aspect-ratio: 1/1) {
+  .titles { --base-size: max(16px, 2.7vw); }
+  .wine img { object-position: 26% center; }
+  .vines :is(img, video) { object-position: 70% center; }
+  .massey :is(img, video) { object-position: 84% center; }
+}
+@media (pointer: coarse) {
+  .titles { --row-height: 44px; }
+}
+@media (max-height: 450px) {
+  .titles {
+    --row-height: clamp(24px, (100dvh - var(--expanded-height) - 2 * var(--edge) - 48px) / var(--other-rows), 42px);
+    --title-gap: calc(var(--title-size) * .2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+.about {
+  min-height: 100svh;
+  padding: var(--edge) var(--gutter);
+  overflow: auto;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.about button, .about nav, .about a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.about button { font-size: 15px; font-weight: 600; }
+.about main {
+  width: min(100%, 780px);
+  place-self: center;
+  padding: 8vh 0;
+}
+.about h1 {
+  font-size: clamp(54px, 8vw, 104px);
+  letter-spacing: -.068em;
+  font-weight: 700;
+  line-height: 1.04;
+  margin-bottom: .5em;
+}
+.about p {
+  margin: 0 0 1em;
+  color: #d9d7df;
+  font-size: clamp(18px, 2vw, 26px);
+  letter-spacing: -.025em;
+  line-height: 1.5;
+}
+.about nav { margin-top: 2.5em; gap: 32px; }
+.about a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #ffffff80;
+}
+.about a:hover { border-color: currentColor; }

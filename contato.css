@@ -1,0 +1,156 @@
+:root {
+  color-scheme: light;
+  color: #141414;
+  background: #fff;
+}
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid; outline-offset: 5px; }
+body, .wordmark { letter-spacing: 0; }
+.wordmark { position: relative; }
+.wordmark::after { content: ""; position: absolute; inset: -12px 0; }
+
+/* Medidas proporcionais à prancheta de 1891 px. */
+main {
+  display: grid;
+  grid-template-columns: 29.82vw 24.26vw;
+  column-gap: 6.05vw;
+  align-items: start;
+  padding: 9vw 0 10vw 20.84vw;
+}
+
+/* Mesma janela de recorte do retrato na prancheta. */
+.portrait-frame {
+  width: 30.32%;
+  aspect-ratio: 170.91 / 198.08;
+  overflow: hidden;
+  margin-bottom: 1.42vw;
+}
+.portrait {
+  display: block;
+  width: 128.38%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transform: translate(-11.05%, -1.86%);
+}
+
+.bio {
+  min-width: 0;
+  font-size: 1.263vw;
+  line-height: 1.384;
+  overflow-wrap: break-word;
+}
+
+.bio p { margin: 0; white-space: pre-wrap; }
+.bio p + p { margin-top: 1.384em; }
+.bio ::highlight(por-digitar) { color: transparent; }
+
+.bio .intro {
+  border-top: 1px solid;
+  padding-top: .46em;
+  font-size: 2.321vw;
+  line-height: .981;
+}
+
+.bio-table {
+  width: 100%;
+  table-layout: fixed;
+  margin-top: 2.4em;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: max(15px, .84em);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.bio-table caption {
+  padding-bottom: .8em;
+  text-align: left;
+  font-size: .85em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.bio-table tr { border-top: 1px solid #ccc; }
+.bio-table tr:first-child { border-color: currentColor; }
+.bio-table th, .bio-table td { padding: .85em 0; vertical-align: top; }
+.bio-table th { width: 33%; padding-right: .5em; font-weight: 400; }
+.bio-table strong, .bio-table span, .bio-table small { display: block; }
+.bio-table strong { font-weight: 600; }
+.bio-table small { color: #616161; font-size: .9em; }
+
+nav {
+  margin-top: 2.485vw;
+  border-top: 1px solid;
+  font-size: 1.31vw;
+}
+
+nav a {
+  font-size: 60%;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6em;
+  min-height: max(44px, 3.59vw);
+  border-bottom: 1px solid;
+  padding-bottom: .13em;
+  overflow-wrap: anywhere;
+}
+nav a[hidden] { display: none; }
+
+nav img { margin-top: .13em; flex: none; width: 1.11em; transition: transform .18s ease; }
+@media (hover: hover) {
+  nav a:hover img, nav a:focus-visible img { transform: translate(2px, -2px); }
+  .wordmark:hover { opacity: .7; }
+}
+
+@media (max-width: 1230px) {
+  main {
+    grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
+    column-gap: 6vw;
+    padding: max(94px, 9vw) 7vw 10vw;
+    max-width: calc(746px + 20vw);
+    margin: auto;
+  }
+  .bio { font-size: 16px; }
+  .bio .intro { font-size: clamp(24px, 3vw, 30px); line-height: 1.05; }
+  nav { font-size: clamp(16px, 1.75vw, 18px); }
+}
+
+@media (max-width: 780px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 540px;
+    gap: 36px;
+    padding: 88px var(--header-x) 64px;
+  }
+  .portrait-frame { width: clamp(100px, 30%, 130px); margin-bottom: 22px; }
+  .bio { font-size: 17px; }
+  .bio .intro { font-size: clamp(24px, 6.8vw, 32px); }
+  nav { margin: 0; font-size: clamp(16px, 4.5vw, 20px); }
+  nav a { min-height: 54px; }
+}
+
+/* O cabeçalho fica no lugar durante a passagem da home para o contato. */
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-frame { animation: uncover .6s cubic-bezier(.2,.75,.2,1) both; }
+  nav a {
+    animation: enter .54s cubic-bezier(.22,.72,.18,1) var(--delay) backwards;
+  }
+  nav { animation: uncover .55s .12s cubic-bezier(.22,.72,.18,1) backwards; }
+  nav a:nth-child(1) { --delay: 180ms; }
+  nav a:nth-child(2) { --delay: 250ms; }
+  nav a:nth-child(3) { --delay: 320ms; }
+  nav a:nth-child(4) { --delay: 390ms; }
+  .bio-table { animation: enter .54s .4s cubic-bezier(.22,.72,.18,1) backwards; }
+  nav:focus-within, nav:focus-within a { animation: none; }
+}
+
+@keyframes uncover {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
